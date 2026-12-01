@@ -17,16 +17,15 @@ fn main() {
 #[cfg(test)]
 mod tests {
     use super::*;
-
-    const EXAMPLE: &str = include_str!("../../inputs/day__DAY_PAD__.example.txt");
+    use adventofcode2026::read_example;
 
     #[test]
     fn test_part1() {
-        assert_eq!(part1(EXAMPLE), None);
+        assert_eq!(part1(&read_example(__DAY_NUM__)), None);
     }
 
     #[test]
     fn test_part2() {
-        assert_eq!(part2(EXAMPLE), None);
+        assert_eq!(part2(&read_example(__DAY_NUM__)), None);
     }
 }

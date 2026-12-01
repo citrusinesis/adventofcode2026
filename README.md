@@ -55,7 +55,7 @@ aoc run 1
 aoc run 1 --example    # Run against inputs/day01.example.txt
 aoc run 1 --release    # Run in release mode
 
-# Run tests (tests read inputs/dayXX.example.txt via include_str!)
+# Run tests (tests read inputs/dayXX.example.txt via read_example)
 aoc test 1             # Test day01 only
 aoc test               # Run all tests
 

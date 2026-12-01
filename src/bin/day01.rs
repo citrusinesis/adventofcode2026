@@ -50,16 +50,15 @@ fn main() {
 #[cfg(test)]
 mod tests {
     use super::*;
-
-    const EXAMPLE: &str = include_str!("../../inputs/day01.example.txt");
+    use adventofcode2026::read_example;
 
     #[test]
     fn test_part1() {
-        assert_eq!(part1(EXAMPLE), Some(186276));
+        assert_eq!(part1(&read_example(1)), Some(186276));
     }
 
     #[test]
     fn test_part2() {
-        assert_eq!(part2(EXAMPLE), Some(193050));
+        assert_eq!(part2(&read_example(1)), Some(193050));
     }
 }

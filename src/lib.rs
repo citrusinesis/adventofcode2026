@@ -4,12 +4,8 @@ use std::fs;
 use std::path::PathBuf;
 use std::time::{Duration, Instant};
 
-pub fn read_input(day: u8) -> String {
-    let use_example = env::var("AOC_EXAMPLE")
-        .map(|v| matches!(v.as_str(), "1" | "true" | "TRUE" | "yes"))
-        .unwrap_or(false);
-
-    let filename = if use_example {
+fn read_day_file(day: u8, example: bool) -> String {
+    let filename = if example {
         format!("day{day:02}.example.txt")
     } else {
         format!("day{day:02}.txt")
@@ -20,7 +16,7 @@ pub fn read_input(day: u8) -> String {
         .join(&filename);
 
     let raw = fs::read_to_string(&path).unwrap_or_else(|err| {
-        if use_example {
+        if example {
             panic!(
                 "Failed to read example input at {}: {err}\nPaste the example input into inputs/{filename}.",
                 path.display()
@@ -36,6 +32,14 @@ pub fn read_input(day: u8) -> String {
     raw.replace("\r\n", "\n")
 }
 
+pub fn read_input(day: u8) -> String {
+    read_day_file(day, false)
+}
+
+pub fn read_example(day: u8) -> String {
+    read_day_file(day, true)
+}
+
 pub fn run_day<T1, T2, F1, F2>(day: u8, part1: F1, part2: F2)
 where
     T1: Display,
@@ -47,7 +51,7 @@ where
         .map(|v| matches!(v.as_str(), "1" | "true" | "TRUE" | "yes"))
         .unwrap_or(false);
 
-    let input = read_input(day);
+    let input = read_day_file(day, use_example);
 
     if use_example {
         println!("=== Day {day:02} (example) ===");
