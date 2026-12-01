@@ -1,0 +1,7 @@
+/target
+/inputs/*.txt
+.env
+.direnv/
+.DS_Store
+result
+result-*
