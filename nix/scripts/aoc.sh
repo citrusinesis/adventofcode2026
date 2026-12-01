@@ -145,7 +145,7 @@ EOF
   local http_code
   http_code="$(curl -sS -w '%{http_code}' \
     -H "Cookie: session=${session}" \
-    -H "User-Agent: adventofcode${YEAR}-nix-helper (local personal script)" \
+    -H "User-Agent: ${AOC_USER_AGENT:-https://github.com/citrusinesis/adventofcode2026 by me@jihosong.dev}" \
     -o "$tmp_file" \
     "$url")"
 
