@@ -3,44 +3,25 @@ use std::collections::HashMap;
 
 use adventofcode2026::run_day;
 
-fn part1(input: &str) -> Option<i64> {
-    let mut results = input
-        .trim()
-        .split('\n')
-        .map(|line| {
-            line.parse::<i64>()
-                .unwrap_or_else(|err| panic!("Failed to parse line '{line}': {err}"))
-        })
-        .fold(HashMap::<i64, usize>::new(), |mut acc, cur| {
-            acc.entry(cur).and_modify(|count| *count += 1).or_insert(1);
-            acc
-        })
-        .into_iter()
-        .collect::<Vec<(_, _)>>();
-
-    results.sort_by_key(|(_, v)| Reverse(*v));
-
-    Some(results.iter().take(3).fold(1, |acc, (k, _)| acc * k))
+fn count_frequencies(input: &str) -> Vec<(u64, usize)> {
+    let mut counts = HashMap::new();
+    for line in input.split_whitespace() {
+        let num = line.parse::<u64>().unwrap();
+        *counts.entry(num).or_default() += 1;
+    }
+    counts.into_iter().collect()
 }
 
-fn part2(input: &str) -> Option<i64> {
-    let mut results = input
-        .trim()
-        .split('\n')
-        .map(|line| {
-            line.parse::<i64>()
-                .unwrap_or_else(|err| panic!("Failed to parse line '{line}': {err}"))
-        })
-        .fold(HashMap::<i64, usize>::new(), |mut acc, cur| {
-            acc.entry(cur).and_modify(|count| *count += 1).or_insert(1);
-            acc
-        })
-        .into_iter()
-        .collect::<Vec<(_, _)>>();
+fn part1(input: &str) -> Option<u64> {
+    let mut frequencies = count_frequencies(input);
+    frequencies.sort_unstable_by_key(|&(_, count)| Reverse(count));
+    Some(frequencies.iter().take(3).map(|(k, _)| *k).product())
+}
 
-    results.sort_by_key(|(_, v)| *v);
-
-    Some(results.iter().take(3).fold(1, |acc, (k, _)| acc * k))
+fn part2(input: &str) -> Option<u64> {
+    let mut frequencies = count_frequencies(input);
+    frequencies.sort_unstable_by_key(|&(_, count)| count);
+    Some(frequencies.iter().take(3).map(|(k, _)| *k).product())
 }
 
 fn main() {
@@ -49,8 +30,9 @@ fn main() {
 
 #[cfg(test)]
 mod tests {
-    use super::*;
     use adventofcode2026::read_example;
+
+    use super::*;
 
     #[test]
     fn test_part1() {
